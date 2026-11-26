@@ -399,7 +399,8 @@
           + "&dt=t&q=" + encodeURIComponent(cleanText);
         const dataGtx = await fetchJsonWithTimeout(urlGtx, null, 6000);
         if (Array.isArray(dataGtx) && Array.isArray(dataGtx[0])) {
-          const outGtx = dataGtx[0].map(part => part && part[0] ? part[0] : "").join("").trim();
+  const outGtx = dataGtx[0].map(part => part && part[0] ? part[0] : "").join("").trim();
+
           if (outGtx) {
             if (!isUntranslatedEcho(outGtx, cleanText, sourceLang, targetLang)) {
               return { text: outGtx, via: "GoogleGTX" };
